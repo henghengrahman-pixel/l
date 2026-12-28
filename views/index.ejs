@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= config.siteTitle || "Live Chat" %></title>
+<link rel="icon" href="/favicon.png">
+
+<%
+  // CSS string escaping keeps configured image URLs inside url("...").
+  const cssBackground = value => value
+    ? 'url("' + String(value).replace(/[\\"<>\r\n\f]/g, c => '\\' + c.codePointAt(0).toString(16) + ' ') + '")'
+    : 'none';
+%>
+<style>
+:root{
+  --bg-desktop: <%- cssBackground(config.background) %>;
+  --bg-mobile: <%- cssBackground(config.background_mobile || config.background) %>;
+}
+*{box-sizing:border-box}
+html{
+  min-height:100%;
+  background:#000;
+  background-image:var(--bg-desktop);
+  background-position:center;
+  background-attachment:fixed;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+body{
+  font-family:Arial,sans-serif;
+  margin:0;
+  padding:15px 16px 32px;
+  min-height:100vh;
+  background:rgba(0,0,0,.36);
+}
+.wrap{
+  width:100%;
+  max-width:625px;
+  margin:auto;
+}
+.profile{text-align:center;margin-bottom:14px}
+.photo{width:247px;max-width:85%;height:auto}
+.link{
+  min-height:64px;
+  padding:15px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:#000;
+  color:#fff;
+  text-align:center;
+  margin:0 0 38px;
+  border:2px solid #245fce;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:700;
+  line-height:1.25;
+  border-radius:13px;
+}
+.link:last-child{margin-bottom:0}
+.link:hover{background:#080d16;border-color:#4089ff}
+.link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.icon-img{width:18px;height:18px;object-fit:contain;flex:none}
+@media(max-width:600px){
+  html{background-image:var(--bg-mobile);background-attachment:scroll}
+  .link{min-height:52px;margin-bottom:24px;font-size:16px;gap:8px;border-radius:11px}
+  .icon-img{width:16px;height:16px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <div class="profile">
+    <img src="<%= config.profilePhoto || '/default.png' %>" class="photo" alt="<%= config.profileAlt || 'Customer Service' %>">
+  </div>
+
+  <!-- WHATSAPP -->
+  <a class="link" href="<%= config.wa1 || '#' %>"><img src="/whatsapp.png" class="icon-img" alt="" aria-hidden="true"> WHATSAPP 1</a>
+  <a class="link" href="<%= config.wa2 || '#' %>"><img src="/whatsapp.png" class="icon-img" alt="" aria-hidden="true"> WHATSAPP 2</a>
+  <a class="link" href="<%= config.wa3 || '#' %>"><img src="/whatsapp.png" class="icon-img" alt="" aria-hidden="true"> WHATSAPP 3</a>
+
+  <!-- TELEGRAM -->
+  <a class="link" href="<%= config.tg1 || '#' %>"><img src="/telegram.png" class="icon-img" alt="" aria-hidden="true"> TELEGRAM 1</a>
+  <a class="link" href="<%= config.tg2 || '#' %>"><img src="/telegram.png" class="icon-img" alt="" aria-hidden="true"> TELEGRAM 2</a>
+
+  <!-- LIVECHAT -->
+  <a class="link" href="<%= config.lc1 || '#' %>"><img src="/livechat.png" class="icon-img" alt="" aria-hidden="true"> LIVECHAT 1</a>
+  <a class="link" href="<%= config.lc2 || '#' %>"><img src="/livechat.png" class="icon-img" alt="" aria-hidden="true"> LIVECHAT 2</a>
+
+  <!-- CHANNEL INFORMASI -->
+  <a class="link" href="<%= config.channel || '#' %>">
+    <img src="/telegram.png" class="icon-img" alt="" aria-hidden="true"> CHANNEL INFORMASI RUPIAHTOTO
+  </a>
+</div>
+
+</body>
+</html>
